@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/constants/app_spacing.dart';
 import '../../models/clip_model.dart';
 import '../../providers/repository_providers.dart';
 import '../../shared_widgets/app_button.dart';
@@ -38,45 +37,28 @@ Future<void> deleteClip(WidgetRef ref, ClipModel clip) async {
   ref.invalidate(clipsByPageProvider(clip.pageId));
 }
 
-/// クリップ編集ダイアログ（タイトル・コメント・本文）を開き、
+/// クリップの本文（content）のみを編集するダイアログを開き、
 /// 保存内容をもとに[updateClip]を呼び出す。
-Future<void> showEditClipDialog(
+///
+/// タイトル・コメントはClipCard上での直接編集（クリックしての編集・
+/// 入力停止後の自動保存）で完結するため、このダイアログでは扱わない。
+Future<void> showEditClipContentDialog(
   BuildContext context,
   WidgetRef ref,
   ClipModel clip,
 ) async {
-  var title = clip.title;
-  var comment = clip.comment ?? '';
   var content = clip.content;
 
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (dialogContext) => AppDialog(
-      title: 'クリップを編集',
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AppDialogTextField(
-            initialValue: clip.title,
-            autofocus: true,
-            hintText: 'タイトル',
-            onChanged: (value) => title = value,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          AppDialogTextField(
-            initialValue: clip.comment ?? '',
-            hintText: 'コメント（任意）',
-            onChanged: (value) => comment = value,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          AppDialogTextField(
-            initialValue: clip.content,
-            hintText: '本文',
-            maxLines: 6,
-            onChanged: (value) => content = value,
-          ),
-        ],
+      title: '本文を編集',
+      content: AppDialogTextField(
+        initialValue: clip.content,
+        autofocus: true,
+        hintText: '本文',
+        maxLines: 10,
+        onChanged: (value) => content = value,
       ),
       actions: [
         AppTextButton(
@@ -91,16 +73,13 @@ Future<void> showEditClipDialog(
     ),
   );
 
-  title = title.trim();
-  comment = comment.trim();
-
   if (confirmed != true) return;
 
   await updateClip(
     ref,
     clip,
-    title: title,
-    comment: comment.isEmpty ? null : comment,
+    title: clip.title,
+    comment: clip.comment,
     content: content,
   );
 }

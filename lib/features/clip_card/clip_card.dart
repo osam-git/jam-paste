@@ -1,12 +1,21 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/app_spacing.dart';
 import '../../models/clip_model.dart';
+import '../../providers/repository_providers.dart';
 import '../../shared_widgets/app_button.dart';
 import '../../shared_widgets/app_card.dart';
 import '../../shared_widgets/app_toast.dart';
+import 'clip_actions.dart';
 import 'clip_card_menu.dart';
+
+/// コメント自動保存のデバウンス時間。入力が止まってからこの時間が経過すると
+/// 保存する。
+const Duration _commentSaveDebounceDuration = Duration(milliseconds: 900);
 
 /// 1件分のClipを表示するカード。
 ///
@@ -15,8 +24,13 @@ import 'clip_card_menu.dart';
 ///
 /// カード内のどこを押しても本文（[ClipModel.content]）がクリップボードに
 /// コピーされ、Toastで通知される。ただし「＋コメント」ボタン、コメント
-/// 入力欄、「・・・」メニュー、「全文を見る」リンクをクリックした場合は
-/// それぞれの処理が優先され、カード全体のコピーは発火しない。
+/// 入力欄、タイトル、「・・・」メニュー、「全文を見る」リンクをクリック
+/// した場合はそれぞれの処理が優先され、カード全体のコピーは発火しない。
+///
+/// タイトルはクリックすると編集可能になり、フォーカスが外れるか
+/// Enterキーで確定して自動保存される。コメントは入力停止から
+/// [_commentSaveDebounceDuration] 後に自動保存される（保存ボタンや
+/// ダイアログは経由しない）。
 ///
 /// 本文の全文表示はダイアログではなく、カード自体の縦幅をその場で拡張する
 /// ことで実現する。折りたたみ時は、長文・短文どちらのClipでもカードの
@@ -26,13 +40,13 @@ import 'clip_card_menu.dart';
 /// ```dart
 /// ClipCard(clip: clip)
 /// ```
-class ClipCard extends StatefulWidget {
+class ClipCard extends ConsumerStatefulWidget {
   const ClipCard({super.key, required this.clip});
 
   final ClipModel clip;
 
   @override
-  State<ClipCard> createState() => _ClipCardState();
+  ConsumerState<ClipCard> createState() => _ClipCardState();
 }
 
 // 本文を折りたたんだ際にトリミングされる可能性が高い（＝「全文を見る」を
@@ -58,10 +72,14 @@ const double _collapsedHeight = _baseContentSum + _cardChromeHeight;
 const double _collapsedWithCommentHeight =
     _baseContentSum + _commentBlockSum + _cardChromeHeight;
 
-class _ClipCardState extends State<ClipCard> {
+class _ClipCardState extends ConsumerState<ClipCard> {
   late bool _isCommentExpanded;
   late bool _isContentExpanded;
+  late bool _isEditingTitle;
   late final TextEditingController _commentController;
+  late final TextEditingController _titleController;
+  late final FocusNode _titleFocusNode;
+  Timer? _commentSaveDebounce;
 
   bool get _hasComment =>
       widget.clip.comment != null && widget.clip.comment!.isNotEmpty;
@@ -75,12 +93,23 @@ class _ClipCardState extends State<ClipCard> {
     super.initState();
     _isCommentExpanded = _hasComment;
     _isContentExpanded = false;
-    _commentController = TextEditingController(text: widget.clip.comment);
+    _isEditingTitle = false;
+    _commentController = TextEditingController(text: widget.clip.comment)
+      ..addListener(_onCommentChanged);
+    _titleController = TextEditingController(text: widget.clip.title);
+    _titleFocusNode = FocusNode()..addListener(_onTitleFocusChanged);
   }
 
   @override
   void dispose() {
+    // 保留中のコメント自動保存タイマーがあれば、破棄前に即座に保存する。
+    if (_commentSaveDebounce?.isActive ?? false) {
+      _commentSaveDebounce!.cancel();
+      _flushCommentSaveOnDispose();
+    }
     _commentController.dispose();
+    _titleController.dispose();
+    _titleFocusNode.dispose();
     super.dispose();
   }
 
@@ -96,6 +125,80 @@ class _ClipCardState extends State<ClipCard> {
     await Clipboard.setData(ClipboardData(text: widget.clip.content));
     if (!mounted) return;
     showAppToast(context, 'コピーしました');
+  }
+
+  void _startEditingTitle() {
+    _titleController.text = widget.clip.title;
+    setState(() => _isEditingTitle = true);
+  }
+
+  void _onTitleFocusChanged() {
+    if (!_titleFocusNode.hasFocus && _isEditingTitle) {
+      _commitTitleEdit();
+    }
+  }
+
+  Future<void> _commitTitleEdit() async {
+    final newTitle = _titleController.text.trim();
+    setState(() => _isEditingTitle = false);
+
+    if (newTitle == widget.clip.title) return;
+
+    try {
+      await updateClip(
+        ref,
+        widget.clip,
+        title: newTitle,
+        comment: widget.clip.comment,
+        content: widget.clip.content,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      showAppToast(context, 'タイトルの保存に失敗しました');
+    }
+  }
+
+  void _onCommentChanged() {
+    _commentSaveDebounce?.cancel();
+    _commentSaveDebounce = Timer(
+      _commentSaveDebounceDuration,
+      _saveCommentIfChanged,
+    );
+  }
+
+  Future<void> _saveCommentIfChanged() async {
+    final newComment = _commentController.text.trim();
+    final currentComment = widget.clip.comment ?? '';
+    if (newComment == currentComment) return;
+
+    try {
+      await updateClip(
+        ref,
+        widget.clip,
+        title: widget.clip.title,
+        comment: newComment.isEmpty ? null : newComment,
+        content: widget.clip.content,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      showAppToast(context, 'コメントの保存に失敗しました');
+    }
+  }
+
+  /// dispose時のフラッシュ保存。disposeを抜けた後はrefが使えなくなるため、
+  /// 必要な値をここで確定させ、一覧の再取得（ref.invalidate）は行わず
+  /// Repositoryへの保存だけをfire-and-forgetで実行する。
+  void _flushCommentSaveOnDispose() {
+    final newComment = _commentController.text.trim();
+    final currentComment = widget.clip.comment ?? '';
+    if (newComment == currentComment) return;
+
+    final repository = ref.read(clipRepositoryProvider);
+    final updated = widget.clip.copyWith(
+      comment: newComment.isEmpty ? null : newComment,
+      updatedAt: DateTime.now(),
+    );
+    repository.update(updated);
   }
 
   @override
@@ -120,19 +223,7 @@ class _ClipCardState extends State<ClipCard> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Expanded(
-                  child: Text(
-                    widget.clip.title.isEmpty ? '無題のメモ' : widget.clip.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: widget.clip.title.isEmpty
-                          ? theme.colorScheme.onSurfaceVariant
-                          : null,
-                    ),
-                  ),
-                ),
+                Expanded(child: _buildTitle(theme)),
                 AppTextButton(
                   label: _hasComment
                       ? _truncate(widget.clip.comment!, 10)
@@ -180,6 +271,42 @@ class _ClipCardState extends State<ClipCard> {
                   onExpand: _toggleContentExpanded,
                 ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildTitle(ThemeData theme) {
+    if (_isEditingTitle) {
+      return TextField(
+        controller: _titleController,
+        focusNode: _titleFocusNode,
+        autofocus: true,
+        maxLines: 1,
+        style: theme.textTheme.titleSmall?.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+        decoration: const InputDecoration(
+          isCollapsed: true,
+          border: InputBorder.none,
+          hintText: '無題のメモ',
+        ),
+        onSubmitted: (_) => _titleFocusNode.unfocus(),
+      );
+    }
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: _startEditingTitle,
+      child: Text(
+        widget.clip.title.isEmpty ? '無題のメモ' : widget.clip.title,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: theme.textTheme.titleSmall?.copyWith(
+          fontWeight: FontWeight.w600,
+          color: widget.clip.title.isEmpty
+              ? theme.colorScheme.onSurfaceVariant
+              : null,
+        ),
       ),
     );
   }

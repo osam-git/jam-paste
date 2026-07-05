@@ -4,6 +4,7 @@ import '../../core/constants/app_spacing.dart';
 import '../ad_area/ad_placeholder.dart';
 import '../clip_card/clip_card_list.dart';
 import '../header/header.dart';
+import '../paste_area/clipboard_paste_listener.dart';
 import '../paste_area/paste_area.dart';
 import '../search/search_bar.dart';
 import '../sidebar/sidebar.dart';
@@ -31,13 +32,15 @@ class HomePage extends StatelessWidget {
     final showAdArea = MediaQuery.sizeOf(context).width >= _adAreaBreakpoint;
 
     return Scaffold(
-      body: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const Sidebar(),
-          const Expanded(child: _MainContent()),
-          if (showAdArea) const AdPlaceholder(),
-        ],
+      body: ClipboardPasteListener(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Sidebar(),
+            const Expanded(child: _MainContent()),
+            if (showAdArea) const AdPlaceholder(),
+          ],
+        ),
       ),
     );
   }
