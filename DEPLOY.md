@@ -1,6 +1,6 @@
 # デプロイ手順（Firebase Hosting）
 
-Jam PasteはFirebase Hostingにデプロイする。ハッシュなしのパス形式URL
+JamPasteはFirebase Hostingにデプロイする。ハッシュなしのパス形式URL
 （`/share/:shareId`など）を使うため、`firebase.json`の`hosting.rewrites`で
 全パスを`index.html`にフォールバックさせている（`main.dart`の
 `usePathUrlStrategy()`とセットで必要な設定）。
