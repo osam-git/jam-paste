@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../sidebar/sample_data_seeder.dart';
 import 'auth_state_provider.dart';
 
 /// 認証（匿名 or Google）が完了するまでの間、一瞬のローディング画面を
@@ -10,6 +11,9 @@ import 'auth_state_provider.dart';
 /// ため、ここで表示するのはログイン画面ではなくローディングのみ。裏側では
 /// [autoAnonymousSignInProvider] をwatchすることで、未認証時の自動匿名
 /// ログインを有効化している。
+///
+/// [sampleFolderAutoSeedProvider] の起動は動作確認用の一時的な仕組み
+/// （詳細はsample_data_seeder.dartのコメントを参照）。
 ///
 /// 使用例:
 /// ```dart
@@ -24,6 +28,8 @@ class AuthGate extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // 起動時の自動匿名ログインを有効化する。
     ref.watch(autoAnonymousSignInProvider);
+    // ⚠️ 動作確認用の一時的な仕組み（詳細はsample_data_seeder.dart参照）。
+    ref.watch(sampleFolderAutoSeedProvider);
 
     final authState = ref.watch(authStateChangesProvider);
     final user = authState.value;

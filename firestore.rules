@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// ============================================================================
+// Jam Paste - Firestore Security Rules (MVP)
+// ============================================================================
+//
+// 要件定義により「共有URLを知っているユーザーは誰でも編集可能」「権限制御は
+// 今回のフェーズでは実装しない」とされているため、意図的に緩いルールに
+// している。folders/pages/clips いずれも、認証済みユーザー（匿名ログイン
+// 含む）であれば誰でも読み書きできる。
+//
+// 本来であれば、更新・削除・読み取りは「自分がownerIdであるか、その
+// folderのshareIdを知っている（＝共有アクセス）場合のみ許可」としたいが、
+// 「URLでshareIdを知っている」ことをFirestoreルール上で直接検証するのは
+// 技術的に難しい（クライアントが提示するshareIdが正しいかをルール側だけで
+// 安全に確認する手段がない）ため、MVPでは見送っている。
+//
+// ⚠️ 本番運用前に必ず対応が必要:
+// 現状のルールでは、認証済みユーザーであれば他人のfolders/pages/clipsも
+// 自由に読み書きできてしまう。本番投入前に、以下のいずれかで強化すること。
+//   - shareIdベースの検証を、信頼できるバックエンド（Cloud Functions等）
+//     経由でのアクセス制御に置き換える
+//   - ownerId所有者チェックを厳格化し、共有アクセスのみ別経路（Cloud
+//     Functions等）で許可する
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /folders/{folderId} {
+      // 作成時のみ、ownerIdが自分のuidと一致することを要求する
+      // （これは技術的に容易なため、MVPでも最低限のガードとして残す）。
+      allow create: if request.auth != null
+                    && request.resource.data.ownerId == request.auth.uid;
+
+      // 読み取り・更新・削除は、認証済みユーザーであれば誰でも許可する
+      // （意図的に緩いMVP用ルール。理由は上記コメント参照）。
+      allow read, update, delete: if request.auth != null;
+    }
+
+    match /pages/{pageId} {
+      allow read, write: if request.auth != null;
+    }
+
+    match /clips/{clipId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // 上記以外のパスへのアクセスはすべて拒否する。
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

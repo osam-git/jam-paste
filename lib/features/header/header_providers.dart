@@ -36,14 +36,25 @@ final allFolderPagesProvider = FutureProvider<List<FolderPage>>((ref) async {
 
 /// 現在選択中のPageと、その親Folderの組。
 ///
-/// 未選択（selectedPageIdがnull）、または該当するPageが見つからない場合はnull。
-final selectedFolderPageProvider = FutureProvider<FolderPage?>((ref) async {
+/// 未選択（selectedPageIdがnull）、または該当するPageが見つからない場合は
+/// `AsyncData(null)`。
+///
+/// FutureProvider + `ref.watch(allFolderPagesProvider.future)`
+/// （`.future`コンビネータ）ではなく、[allFolderPagesProvider] の
+/// AsyncValueを[AsyncValue.whenData]で変換する形にしている。`.future`
+/// コンビネータはRiverpod内部でproxy_provider_listenableという仕組みを
+/// 使うが、依存先のFutureがウィジェットの初回build中にほぼ同期的に解決
+/// すると、「setState() or markNeedsBuild() called during build」が
+/// 発生することがあるため、それを避けるための実装。
+final selectedFolderPageProvider = Provider<AsyncValue<FolderPage?>>((ref) {
   final pageId = ref.watch(selectedPageIdProvider);
-  if (pageId == null) return null;
+  if (pageId == null) return const AsyncData(null);
 
-  final pairs = await ref.watch(allFolderPagesProvider.future);
-  for (final pair in pairs) {
-    if (pair.page.id == pageId) return pair;
-  }
-  return null;
+  final pairsAsync = ref.watch(allFolderPagesProvider);
+  return pairsAsync.whenData((pairs) {
+    for (final pair in pairs) {
+      if (pair.page.id == pageId) return pair;
+    }
+    return null;
+  });
 });

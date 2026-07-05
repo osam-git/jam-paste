@@ -1,1 +1,15 @@
-{"flutter":{"platforms":{"dart":{"lib/firebase_options.dart":{"projectId":"jam-paste","configurations":{"web":"1:346411300376:web:dc0393aceaa97aeecef56d"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "jam-paste",
+          "configurations": { "web": "1:346411300376:web:dc0393aceaa97aeecef56d" }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

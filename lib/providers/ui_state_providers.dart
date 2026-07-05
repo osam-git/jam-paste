@@ -8,11 +8,6 @@ import '../features/auth/auth_state_provider.dart';
 ///
 /// FirebaseAuthの認証状態（匿名 or Google連携済み）から導出する。
 /// 認証がまだ完了していない一瞬の間はnullを返す。
-///
-/// 注意: 現時点ではまだFirestore接続をしていないため、Mock Repository上の
-/// ダミーデータのownerId（'mock-user-1'固定）とは一致しない。そのため
-/// Folder一覧が空になるのはこのフェーズでは想定内の挙動（Firestore接続時
-/// に解消する）。
 final currentUserIdProvider = Provider<String?>((ref) {
   return ref.watch(authStateChangesProvider).value?.uid;
 });

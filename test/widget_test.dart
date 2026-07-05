@@ -4,6 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jam_paste/features/ad_area/ad_placeholder.dart';
 import 'package:jam_paste/features/auth/auth_state_provider.dart';
 import 'package:jam_paste/features/sidebar/sidebar.dart';
+import 'package:jam_paste/providers/repository_providers.dart';
+import 'package:jam_paste/repositories/mock/mock_clip_repository.dart';
+import 'package:jam_paste/repositories/mock/mock_folder_repository.dart';
+import 'package:jam_paste/repositories/mock/mock_page_repository.dart';
 
 import 'package:jam_paste/main.dart';
 
@@ -26,6 +30,10 @@ void main() {
           authStateChangesProvider.overrideWith(
             (ref) => Stream.value(FakeUser(uid: 'mock-user-1')),
           ),
+          // 実際のFirestoreには接続せず、Mock実装で検証する。
+          folderRepositoryProvider.overrideWithValue(MockFolderRepository()),
+          pageRepositoryProvider.overrideWithValue(MockPageRepository()),
+          clipRepositoryProvider.overrideWithValue(MockClipRepository()),
         ],
         child: const JamPasteApp(),
       ),
