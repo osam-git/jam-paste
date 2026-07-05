@@ -204,6 +204,13 @@ class _ClipCardState extends ConsumerState<ClipCard> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // 本文プレビューエリアにのみ敷く、ごく薄い背景色。タイトルエリアとの
+    // 区別がひと目でつく程度に留め、モノクロームなデザイン方針に合わせて
+    // colorScheme.primary（黒）からの薄いopacityで表現する
+    // （ハードコードした色コードは使わない）。
+    final contentBackgroundColor = theme.colorScheme.primary.withValues(
+      alpha: 0.04,
+    );
 
     return AppCard(
       height: _isContentExpanded
@@ -214,42 +221,53 @@ class _ClipCardState extends ConsumerState<ClipCard> {
       onTap: _handleCopy,
       // ClipCardのみ角丸なしの直角カードにする。
       borderRadius: BorderRadius.zero,
+      // 区切り線・本文プレビューの背景をカード幅いっぱいに表示するため、
+      // 左右のpaddingはここでは付けない（AppCard自体のデフォルト実装は
+      // 変更せず、ClipCard側で明示的に上書きする）。各セクションの左右の
+      // 余白は、セクションごとに個別のPaddingで付与する。
+      padding: const EdgeInsets.only(top: AppSpacing.md),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(
-            height: _headerHeight,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Expanded(child: _buildTitle(theme)),
-                AppTextButton(
-                  label: _hasComment
-                      ? _truncate(widget.clip.comment!, 10)
-                      : '＋コメント',
-                  onPressed: _toggleComment,
-                ),
-                ClipCardMenu(clip: widget.clip),
-              ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            child: SizedBox(
+              height: _headerHeight,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(child: _buildTitle(theme)),
+                  AppTextButton(
+                    label: _hasComment
+                        ? _truncate(widget.clip.comment!, 10)
+                        : '＋コメント',
+                    onPressed: _toggleComment,
+                  ),
+                  ClipCardMenu(clip: widget.clip),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: _sectionGap),
           Divider(height: _dividerHeight, color: theme.colorScheme.outlineVariant),
-          const SizedBox(height: _sectionGap),
           if (_isCommentExpanded) ...[
-            SizedBox(
-              height: _commentAreaHeight,
-              child: TextField(
-                controller: _commentController,
-                maxLines: null,
-                expands: true,
-                textAlignVertical: TextAlignVertical.top,
-                style: theme.textTheme.bodySmall,
-                decoration: const InputDecoration(
-                  isCollapsed: true,
-                  border: InputBorder.none,
-                  hintText: 'コメントを入力',
+            const SizedBox(height: _sectionGap),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              child: SizedBox(
+                height: _commentAreaHeight,
+                child: TextField(
+                  controller: _commentController,
+                  maxLines: null,
+                  expands: true,
+                  textAlignVertical: TextAlignVertical.top,
+                  style: theme.textTheme.bodySmall,
+                  decoration: const InputDecoration(
+                    isCollapsed: true,
+                    border: InputBorder.none,
+                    hintText: 'コメントを入力',
+                  ),
                 ),
               ),
             ),
@@ -258,18 +276,27 @@ class _ClipCardState extends ConsumerState<ClipCard> {
               height: _dividerHeight,
               color: theme.colorScheme.outlineVariant,
             ),
-            const SizedBox(height: _sectionGap),
           ],
-          _isContentExpanded
-              ? _ExpandedContent(
-                  content: widget.clip.content,
-                  onCollapse: _toggleContentExpanded,
-                )
-              : _CollapsedContent(
-                  content: widget.clip.content,
-                  showExpandLink: _isContentLong,
-                  onExpand: _toggleContentExpanded,
-                ),
+          Container(
+            width: double.infinity,
+            color: contentBackgroundColor,
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              _sectionGap,
+              AppSpacing.md,
+              AppSpacing.md,
+            ),
+            child: _isContentExpanded
+                ? _ExpandedContent(
+                    content: widget.clip.content,
+                    onCollapse: _toggleContentExpanded,
+                  )
+                : _CollapsedContent(
+                    content: widget.clip.content,
+                    showExpandLink: _isContentLong,
+                    onExpand: _toggleContentExpanded,
+                  ),
+          ),
         ],
       ),
     );
