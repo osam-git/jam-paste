@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../dev_preview/component_preview_page.dart';
+import '../dev_preview/main_content_preview_page.dart';
 import '../dev_preview/sidebar_preview_page.dart';
 
 final GoRouter appRouter = GoRouter(
@@ -35,6 +36,12 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/dev/sidebar',
       builder: (context, state) => const SidebarPreviewPage(),
+    ),
+    // 開発用: Header・検索バー・ペーストエリアの見た目を確認するためのルート。
+    // 本番リリース前にこのルートと main_content_preview_page.dart を削除すること。
+    GoRoute(
+      path: '/dev/main-content',
+      builder: (context, state) => const MainContentPreviewPage(),
     ),
   ],
 );

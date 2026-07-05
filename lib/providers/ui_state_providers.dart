@@ -18,3 +18,10 @@ final selectedPageIdProvider = StateProvider<String?>((ref) => null);
 /// key: Workspace.id, value: true=展開中 / false=折りたたみ中。
 /// マップに存在しないフォルダは、参照側で「展開中」として扱う想定。
 final folderExpansionProvider = StateProvider<Map<String, bool>>((ref) => {});
+
+/// 検索バーの入力値。
+///
+/// 検索対象は常に「現在開いているページのみ」のため、selectedPageIdProvider
+/// が変わったタイミングで空文字にクリアする（SearchBar側でref.listenして実施）。
+/// 絞り込みロジック自体は次フェーズでClipCard一覧側に実装する。
+final searchQueryProvider = StateProvider<String>((ref) => '');
