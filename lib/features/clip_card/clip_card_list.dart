@@ -62,8 +62,7 @@ class ClipCardList extends ConsumerWidget {
         return ListView.separated(
           padding: const EdgeInsets.all(AppSpacing.md),
           itemCount: filtered.length,
-          separatorBuilder: (context, index) =>
-              const SizedBox(height: AppSpacing.sm),
+          separatorBuilder: (context, index) => const SizedBox(height: 60),
           itemBuilder: (context, index) => ClipCard(clip: filtered[index]),
         );
       },
