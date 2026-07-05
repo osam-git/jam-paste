@@ -4,9 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/clip_model.dart';
 import '../../providers/repository_providers.dart';
 import '../../shared_widgets/app_button.dart';
-import '../../shared_widgets/app_confirm_dialog.dart';
 import '../../shared_widgets/app_dialog.dart';
 import '../../shared_widgets/app_dialog_text_field.dart';
+import '../../shared_widgets/app_toast.dart';
 import 'clip_card_providers.dart';
 
 /// Clipのタイトル・コメント・本文を更新し、一覧を再取得させる。
@@ -84,16 +84,19 @@ Future<void> showEditClipContentDialog(
   );
 }
 
-/// クリップ削除の確認ダイアログを開き、確定した場合のみ[deleteClip]を呼び出す。
-Future<void> showDeleteClipDialog(
+/// ・・・メニューで「削除」が選択された時点で、確認ダイアログを挟まず
+/// 即座に[deleteClip]を呼び出す。
+///
+/// クリップは他のモデル（フォルダ・ページ）と異なりカスケード削除の
+/// 影響範囲が無く、誤操作の被害も小さいため、確認ダイアログは意図的に
+/// 廃止している。削除したことだけをToastで簡潔にフィードバックする
+/// （誤操作からの復元機能は持たせない）。
+Future<void> deleteClipAndNotify(
   BuildContext context,
   WidgetRef ref,
   ClipModel clip,
 ) async {
-  final confirmed = await showAppConfirmDialog(
-    context,
-    targetName: clip.title.isEmpty ? '無題のメモ' : clip.title,
-  );
-  if (!confirmed) return;
   await deleteClip(ref, clip);
+  if (!context.mounted) return;
+  showAppToast(context, '削除しました');
 }

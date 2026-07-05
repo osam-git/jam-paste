@@ -9,8 +9,8 @@ import 'clip_actions.dart';
 ///
 /// 押すと「編集」「削除」のメニューを表示する。「編集」は本文のみを
 /// 編集するダイアログを開き[updateClip]を（タイトル・コメントはClipCard
-/// 上での直接編集で完結するため対象外）、「削除」は確認ダイアログを
-/// 挟んだうえで[deleteClip]を呼び出す。
+/// 上での直接編集で完結するため対象外）呼び出し、「削除」は確認ダイアログ
+/// を挟まず即座に[deleteClip]を呼び出す（誤操作の影響が小さいため）。
 ///
 /// 使用例:
 /// ```dart
@@ -61,7 +61,7 @@ class ClipCardMenu extends ConsumerWidget {
     if (selected == 'edit') {
       await showEditClipContentDialog(context, ref, clip);
     } else {
-      await showDeleteClipDialog(context, ref, clip);
+      await deleteClipAndNotify(context, ref, clip);
     }
   }
 }
