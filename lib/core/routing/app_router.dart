@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../dev_preview/component_preview_page.dart';
+import '../dev_preview/sidebar_preview_page.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',
@@ -28,6 +29,12 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/dev/components',
       builder: (context, state) => const ComponentPreviewPage(),
+    ),
+    // 開発用: Sidebarの見た目・動作を確認するためのルート。
+    // 本番リリース前にこのルートと sidebar_preview_page.dart を削除すること。
+    GoRoute(
+      path: '/dev/sidebar',
+      builder: (context, state) => const SidebarPreviewPage(),
     ),
   ],
 );
