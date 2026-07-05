@@ -41,6 +41,10 @@ dependencies:
   json_annotation: ^4.12.0
   firebase_auth: ^6.5.4
   cloud_firestore: ^6.6.0
+  # 共有リンク（/share/:shareId）をハッシュなしのパス形式URLで機能させる
+  # ため、usePathUrlStrategy()の呼び出しに必要（main.dart参照）。
+  flutter_web_plugins:
+    sdk: flutter
 
 dev_dependencies:
   flutter_test:

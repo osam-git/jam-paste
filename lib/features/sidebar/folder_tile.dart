@@ -7,10 +7,10 @@ import '../../providers/ui_state_providers.dart';
 import '../../shared_widgets/app_button.dart';
 import '../../shared_widgets/app_card.dart';
 import '../../shared_widgets/app_icon_button.dart';
-import '../../shared_widgets/app_toast.dart';
 import '../auth/auth_actions.dart';
 import '../auth/auth_repository.dart';
 import '../auth/auth_state_provider.dart';
+import '../share/share_link_dialog.dart';
 import 'folder_actions.dart';
 import 'page_actions.dart';
 import 'page_tile.dart';
@@ -110,9 +110,8 @@ class FolderTile extends ConsumerWidget {
 
   /// 「共有」ボタン押下時の認証チェックフック。
   ///
-  /// 匿名ユーザーの場合はGoogleアカウント連携の確認ダイアログを挟む
-  /// （連携完了後の共有リンク発行自体はフェーズ9で実装）。連携済みの場合は
-  /// 「近日実装予定」のToastを表示するだけのプレースホルダーとする。
+  /// 匿名ユーザーの場合はGoogleアカウント連携の確認ダイアログを挟む。
+  /// 連携済みの場合は共有リンク発行ダイアログ（[showShareLinkDialog]）を開く。
   Future<void> _handleShare(BuildContext context, WidgetRef ref) async {
     final user = ref.read(authStateChangesProvider).value;
 
@@ -121,7 +120,7 @@ class FolderTile extends ConsumerWidget {
       return;
     }
 
-    showAppToast(context, '共有リンク発行機能は近日実装予定です');
+    await showShareLinkDialog(context, ref, folder);
   }
 
   void _toggleExpanded(WidgetRef ref) {

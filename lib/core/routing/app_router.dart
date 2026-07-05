@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/auth_gate.dart';
 import '../../features/home/home_page.dart';
+import '../../features/share/shared_folder_page.dart';
 import '../dev_preview/clip_card_preview_page.dart';
 import '../dev_preview/component_preview_page.dart';
 import '../dev_preview/main_content_preview_page.dart';
@@ -23,8 +23,8 @@ final GoRouter appRouter = GoRouter(
       // 認証状態に関わらず常に許可する（AuthGateでラップしない）。
       path: '/share/:shareId',
       builder: (context, state) {
-        final shareId = state.pathParameters['shareId'];
-        return _PlaceholderScreen(label: '共有ページ（仮）\nshareId: $shareId');
+        final shareId = state.pathParameters['shareId'] ?? '';
+        return SharedFolderPage(shareId: shareId);
       },
     ),
     // 開発用: 共通部品の見た目を確認するためのルート。
@@ -53,18 +53,3 @@ final GoRouter appRouter = GoRouter(
     ),
   ],
 );
-
-class _PlaceholderScreen extends StatelessWidget {
-  const _PlaceholderScreen({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(label, textAlign: TextAlign.center),
-      ),
-    );
-  }
-}
