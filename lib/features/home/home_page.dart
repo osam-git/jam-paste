@@ -22,20 +22,22 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final showAdArea = constraints.maxWidth >= _adAreaBreakpoint;
+    // LayoutBuilderは使わない。LayoutBuilderのbuilderはレイアウトフェーズ中に
+    // 実行されるため、その中でSidebar（Riverpodのproviderをwatchする）を
+    // 構築すると、providerの非同期処理がレイアウトフェーズ中に解決した際に
+    // Flutterのビルド/レイアウトの整合性ルールと衝突し、
+    // 「setState() or markNeedsBuild() called during build」が発生しうる。
+    // MediaQueryは通常のビルドフェーズで評価されるため、この問題を避けられる。
+    final showAdArea = MediaQuery.sizeOf(context).width >= _adAreaBreakpoint;
 
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Sidebar(),
-              const Expanded(child: _MainContent()),
-              if (showAdArea) const AdPlaceholder(),
-            ],
-          );
-        },
+    return Scaffold(
+      body: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Sidebar(),
+          const Expanded(child: _MainContent()),
+          if (showAdArea) const AdPlaceholder(),
+        ],
       ),
     );
   }
