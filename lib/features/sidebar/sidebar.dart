@@ -7,6 +7,7 @@ import 'folder_section_header.dart';
 import 'folder_tile.dart';
 import 'sidebar_header.dart';
 import 'sidebar_providers.dart';
+import 'sidebar_user_footer.dart';
 
 /// アプリ左側に固定表示するSidebar全体のエントリーポイント。
 ///
@@ -79,6 +80,7 @@ class Sidebar extends ConsumerWidget {
                     ),
                   ),
                 ),
+                const SidebarUserFooter(),
               ],
             ),
           ),

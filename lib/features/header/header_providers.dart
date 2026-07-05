@@ -19,6 +19,8 @@ class FolderPage {
 /// Folder一覧を取得したうえで各FolderのPage一覧を取得し、まとめて返す。
 final allFolderPagesProvider = FutureProvider<List<FolderPage>>((ref) async {
   final ownerId = ref.watch(currentUserIdProvider);
+  if (ownerId == null) return const <FolderPage>[];
+
   final folders = await ref.watch(folderRepositoryProvider).fetchAll(ownerId);
   final pageRepository = ref.watch(pageRepositoryProvider);
 

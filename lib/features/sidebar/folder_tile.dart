@@ -8,6 +8,9 @@ import '../../shared_widgets/app_button.dart';
 import '../../shared_widgets/app_card.dart';
 import '../../shared_widgets/app_icon_button.dart';
 import '../../shared_widgets/app_toast.dart';
+import '../auth/auth_actions.dart';
+import '../auth/auth_repository.dart';
+import '../auth/auth_state_provider.dart';
 import 'folder_actions.dart';
 import 'page_actions.dart';
 import 'page_tile.dart';
@@ -72,10 +75,7 @@ class FolderTile extends ConsumerWidget {
                   AppTextButton(
                     label: '共有',
                     icon: Icons.ios_share,
-                    onPressed: () => showAppToast(
-                      context,
-                      '共有リンクの発行は次フェーズで実装予定です',
-                    ),
+                    onPressed: () => _handleShare(context, ref),
                   ),
                   Builder(
                     builder: (menuContext) => AppIconButton(
@@ -106,6 +106,22 @@ class FolderTile extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// 「共有」ボタン押下時の認証チェックフック。
+  ///
+  /// 匿名ユーザーの場合はGoogleアカウント連携の確認ダイアログを挟む
+  /// （連携完了後の共有リンク発行自体はフェーズ9で実装）。連携済みの場合は
+  /// 「近日実装予定」のToastを表示するだけのプレースホルダーとする。
+  Future<void> _handleShare(BuildContext context, WidgetRef ref) async {
+    final user = ref.read(authStateChangesProvider).value;
+
+    if (AuthRepository.isAnonymous(user)) {
+      await showLinkGoogleAccountConfirmDialog(context, ref);
+      return;
+    }
+
+    showAppToast(context, '共有リンク発行機能は近日実装予定です');
   }
 
   void _toggleExpanded(WidgetRef ref) {

@@ -6,9 +6,13 @@ import '../../providers/repository_providers.dart';
 import '../../providers/ui_state_providers.dart';
 
 /// 現在のユーザーが所有するFolder（Sidebar上の「フォルダ」）一覧を取得する。
+///
+/// 認証がまだ完了していない（ownerIdがnull）間は空リストを返す。
 final foldersProvider = FutureProvider<List<Folder>>((ref) {
-  final repository = ref.watch(folderRepositoryProvider);
   final ownerId = ref.watch(currentUserIdProvider);
+  if (ownerId == null) return Future.value(const <Folder>[]);
+
+  final repository = ref.watch(folderRepositoryProvider);
   return repository.fetchAll(ownerId);
 });
 

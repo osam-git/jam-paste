@@ -13,8 +13,12 @@ import '../header/header_providers.dart';
 import 'sidebar_providers.dart';
 
 /// 新規Folderを作成し、一覧系Providerを再取得させる。
+///
+/// 認証がまだ完了していない（ownerIdがnull）場合は何もしない。
 Future<void> createFolder(WidgetRef ref, {required String name}) async {
   final ownerId = ref.read(currentUserIdProvider);
+  if (ownerId == null) return;
+
   await ref
       .read(folderRepositoryProvider)
       .create(

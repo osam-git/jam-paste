@@ -1,11 +1,21 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 // StateProvider は Riverpod 3系で legacy.dart に移動している。
 import 'package:flutter_riverpod/legacy.dart';
 
-/// ログイン中ユーザーのID。
+import '../features/auth/auth_state_provider.dart';
+
+/// ログイン中ユーザーのuid。
 ///
-/// Auth機能が未実装のため、暫定的に固定のMockユーザーIDを返す。
-/// Auth機能実装後は、認証状態に応じてこの値を更新する形に差し替える。
-final currentUserIdProvider = StateProvider<String>((ref) => 'mock-user-1');
+/// FirebaseAuthの認証状態（匿名 or Google連携済み）から導出する。
+/// 認証がまだ完了していない一瞬の間はnullを返す。
+///
+/// 注意: 現時点ではまだFirestore接続をしていないため、Mock Repository上の
+/// ダミーデータのownerId（'mock-user-1'固定）とは一致しない。そのため
+/// Folder一覧が空になるのはこのフェーズでは想定内の挙動（Firestore接続時
+/// に解消する）。
+final currentUserIdProvider = Provider<String?>((ref) {
+  return ref.watch(authStateChangesProvider).value?.uid;
+});
 
 /// 現在選択中のPage（ページ）のID。
 ///

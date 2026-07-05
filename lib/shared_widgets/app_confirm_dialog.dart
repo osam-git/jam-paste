@@ -25,13 +25,14 @@ Future<bool> showAppConfirmDialog(
   required String targetName,
   String? description,
   String confirmLabel = '削除',
+  String title = '本当に削除しますか？',
 }) async {
   final result = await showDialog<bool>(
     context: context,
     builder: (dialogContext) {
       final theme = Theme.of(dialogContext);
       return AppDialog(
-        title: '本当に削除しますか？',
+        title: title,
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,

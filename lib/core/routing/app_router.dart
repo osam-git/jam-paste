@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/auth_gate.dart';
 import '../../features/home/home_page.dart';
 import '../dev_preview/clip_card_preview_page.dart';
 import '../dev_preview/component_preview_page.dart';
@@ -12,14 +13,14 @@ final GoRouter appRouter = GoRouter(
   routes: [
     GoRoute(
       path: '/',
-      builder: (context, state) => const HomePage(),
+      // 認証（匿名 or Google）完了までは、AuthGateが一瞬のローディングを
+      // 表示する。ログイン画面は表示しない方針のため"/login"ルートは
+      // 廃止した。
+      builder: (context, state) => const AuthGate(child: HomePage()),
     ),
     GoRoute(
-      path: '/login',
-      builder: (context, state) =>
-          const _PlaceholderScreen(label: 'ログイン画面（仮）'),
-    ),
-    GoRoute(
+      // 共有URLを知っている人なら誰でもアクセスできる必要があるため、
+      // 認証状態に関わらず常に許可する（AuthGateでラップしない）。
       path: '/share/:shareId',
       builder: (context, state) {
         final shareId = state.pathParameters['shareId'];
