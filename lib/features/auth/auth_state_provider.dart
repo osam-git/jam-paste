@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'auth_repository.dart';
@@ -35,9 +36,20 @@ final autoAnonymousSignInProvider = Provider<void>((ref) {
       if (next.isLoading || user != null || isSigningIn) return;
 
       isSigningIn = true;
-      ref.read(authRepositoryProvider).signInAnonymously().whenComplete(() {
-        isSigningIn = false;
-      });
+      // signInAnonymously()が失敗した場合（ネットワーク不調、Firebase側の
+      // 一時的な問題等）に、キャッチせずに投げっぱなしにすると「Uncaught
+      // Error」としてブラウザのコンソールに伝播してしまう。ここで確実に
+      // 拾い、isSigningInをリセットして次回のリトライ（authStateChangesの
+      // 再発火時）を可能にする。
+      () async {
+        try {
+          await ref.read(authRepositoryProvider).signInAnonymously();
+        } catch (error) {
+          debugPrint('自動匿名ログインに失敗しました: $error');
+        } finally {
+          isSigningIn = false;
+        }
+      }();
     },
     fireImmediately: true,
   );

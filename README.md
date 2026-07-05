@@ -2,6 +2,8 @@
 
 A new Flutter project.
 
+デプロイ手順（Firebase Hosting）は[DEPLOY.md](DEPLOY.md)を参照。
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.
