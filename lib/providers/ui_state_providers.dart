@@ -13,9 +13,9 @@ final currentUserIdProvider = StateProvider<String>((ref) => 'mock-user-1');
 /// 複数のfeatureから参照される、アプリ全体で共有されるUI状態。
 final selectedPageIdProvider = StateProvider<String?>((ref) => null);
 
-/// フォルダ（Workspace）ごとの開閉状態を保持するMap。
+/// フォルダごとの開閉状態を保持するMap。
 ///
-/// key: Workspace.id, value: true=展開中 / false=折りたたみ中。
+/// key: Folder.id, value: true=展開中 / false=折りたたみ中。
 /// マップに存在しないフォルダは、参照側で「展開中」として扱う想定。
 final folderExpansionProvider = StateProvider<Map<String, bool>>((ref) => {});
 
@@ -28,6 +28,6 @@ final searchQueryProvider = StateProvider<String>((ref) => '');
 
 /// Sidebarの幅（px）。
 ///
-/// ワークスペース名が省略されて読めない場合に、ユーザーがSidebar右端の
+/// フォルダ名が省略されて読めない場合に、ユーザーがSidebar右端の
 /// ハンドルをドラッグして広げられるようにするためのUI状態。
 final sidebarWidthProvider = StateProvider<double>((ref) => 260);

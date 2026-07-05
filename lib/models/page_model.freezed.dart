@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PageModel {
 
- String get id; String get workspaceId; String get title; int get order; DateTime get createdAt;
+ String get id; String get folderId; String get title; int get order; DateTime get createdAt;
 /// Create a copy of PageModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $PageModelCopyWith<PageModel> get copyWith => _$PageModelCopyWithImpl<PageModel>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PageModel&&(identical(other.id, id) || other.id == id)&&(identical(other.workspaceId, workspaceId) || other.workspaceId == workspaceId)&&(identical(other.title, title) || other.title == title)&&(identical(other.order, order) || other.order == order)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PageModel&&(identical(other.id, id) || other.id == id)&&(identical(other.folderId, folderId) || other.folderId == folderId)&&(identical(other.title, title) || other.title == title)&&(identical(other.order, order) || other.order == order)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,workspaceId,title,order,createdAt);
+int get hashCode => Object.hash(runtimeType,id,folderId,title,order,createdAt);
 
 @override
 String toString() {
-  return 'PageModel(id: $id, workspaceId: $workspaceId, title: $title, order: $order, createdAt: $createdAt)';
+  return 'PageModel(id: $id, folderId: $folderId, title: $title, order: $order, createdAt: $createdAt)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $PageModelCopyWith<$Res>  {
   factory $PageModelCopyWith(PageModel value, $Res Function(PageModel) _then) = _$PageModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String workspaceId, String title, int order, DateTime createdAt
+ String id, String folderId, String title, int order, DateTime createdAt
 });
 
 
@@ -65,10 +65,10 @@ class _$PageModelCopyWithImpl<$Res>
 
 /// Create a copy of PageModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? workspaceId = null,Object? title = null,Object? order = null,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? folderId = null,Object? title = null,Object? order = null,Object? createdAt = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,workspaceId: null == workspaceId ? _self.workspaceId : workspaceId // ignore: cast_nullable_to_non_nullable
+as String,folderId: null == folderId ? _self.folderId : folderId // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
 as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
@@ -157,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String workspaceId,  String title,  int order,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String folderId,  String title,  int order,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PageModel() when $default != null:
-return $default(_that.id,_that.workspaceId,_that.title,_that.order,_that.createdAt);case _:
+return $default(_that.id,_that.folderId,_that.title,_that.order,_that.createdAt);case _:
   return orElse();
 
 }
@@ -178,10 +178,10 @@ return $default(_that.id,_that.workspaceId,_that.title,_that.order,_that.created
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String workspaceId,  String title,  int order,  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String folderId,  String title,  int order,  DateTime createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _PageModel():
-return $default(_that.id,_that.workspaceId,_that.title,_that.order,_that.createdAt);case _:
+return $default(_that.id,_that.folderId,_that.title,_that.order,_that.createdAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +198,10 @@ return $default(_that.id,_that.workspaceId,_that.title,_that.order,_that.created
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String workspaceId,  String title,  int order,  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String folderId,  String title,  int order,  DateTime createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _PageModel() when $default != null:
-return $default(_that.id,_that.workspaceId,_that.title,_that.order,_that.createdAt);case _:
+return $default(_that.id,_that.folderId,_that.title,_that.order,_that.createdAt);case _:
   return null;
 
 }
@@ -213,11 +213,11 @@ return $default(_that.id,_that.workspaceId,_that.title,_that.order,_that.created
 @JsonSerializable()
 
 class _PageModel implements PageModel {
-  const _PageModel({required this.id, required this.workspaceId, required this.title, required this.order, required this.createdAt});
+  const _PageModel({required this.id, required this.folderId, required this.title, required this.order, required this.createdAt});
   factory _PageModel.fromJson(Map<String, dynamic> json) => _$PageModelFromJson(json);
 
 @override final  String id;
-@override final  String workspaceId;
+@override final  String folderId;
 @override final  String title;
 @override final  int order;
 @override final  DateTime createdAt;
@@ -235,16 +235,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PageModel&&(identical(other.id, id) || other.id == id)&&(identical(other.workspaceId, workspaceId) || other.workspaceId == workspaceId)&&(identical(other.title, title) || other.title == title)&&(identical(other.order, order) || other.order == order)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PageModel&&(identical(other.id, id) || other.id == id)&&(identical(other.folderId, folderId) || other.folderId == folderId)&&(identical(other.title, title) || other.title == title)&&(identical(other.order, order) || other.order == order)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,workspaceId,title,order,createdAt);
+int get hashCode => Object.hash(runtimeType,id,folderId,title,order,createdAt);
 
 @override
 String toString() {
-  return 'PageModel(id: $id, workspaceId: $workspaceId, title: $title, order: $order, createdAt: $createdAt)';
+  return 'PageModel(id: $id, folderId: $folderId, title: $title, order: $order, createdAt: $createdAt)';
 }
 
 
@@ -255,7 +255,7 @@ abstract mixin class _$PageModelCopyWith<$Res> implements $PageModelCopyWith<$Re
   factory _$PageModelCopyWith(_PageModel value, $Res Function(_PageModel) _then) = __$PageModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String workspaceId, String title, int order, DateTime createdAt
+ String id, String folderId, String title, int order, DateTime createdAt
 });
 
 
@@ -272,10 +272,10 @@ class __$PageModelCopyWithImpl<$Res>
 
 /// Create a copy of PageModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? workspaceId = null,Object? title = null,Object? order = null,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? folderId = null,Object? title = null,Object? order = null,Object? createdAt = null,}) {
   return _then(_PageModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,workspaceId: null == workspaceId ? _self.workspaceId : workspaceId // ignore: cast_nullable_to_non_nullable
+as String,folderId: null == folderId ? _self.folderId : folderId // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
 as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable

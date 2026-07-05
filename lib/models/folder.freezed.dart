@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'workspace.dart';
+part of 'folder.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -13,22 +13,22 @@ part of 'workspace.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
-mixin _$Workspace {
+mixin _$Folder {
 
  String get id; String get ownerId; String get name; String? get shareId; DateTime get createdAt;
-/// Create a copy of Workspace
+/// Create a copy of Folder
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$WorkspaceCopyWith<Workspace> get copyWith => _$WorkspaceCopyWithImpl<Workspace>(this as Workspace, _$identity);
+$FolderCopyWith<Folder> get copyWith => _$FolderCopyWithImpl<Folder>(this as Folder, _$identity);
 
-  /// Serializes this Workspace to a JSON map.
+  /// Serializes this Folder to a JSON map.
   Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Workspace&&(identical(other.id, id) || other.id == id)&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId)&&(identical(other.name, name) || other.name == name)&&(identical(other.shareId, shareId) || other.shareId == shareId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Folder&&(identical(other.id, id) || other.id == id)&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId)&&(identical(other.name, name) || other.name == name)&&(identical(other.shareId, shareId) || other.shareId == shareId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -37,15 +37,15 @@ int get hashCode => Object.hash(runtimeType,id,ownerId,name,shareId,createdAt);
 
 @override
 String toString() {
-  return 'Workspace(id: $id, ownerId: $ownerId, name: $name, shareId: $shareId, createdAt: $createdAt)';
+  return 'Folder(id: $id, ownerId: $ownerId, name: $name, shareId: $shareId, createdAt: $createdAt)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $WorkspaceCopyWith<$Res>  {
-  factory $WorkspaceCopyWith(Workspace value, $Res Function(Workspace) _then) = _$WorkspaceCopyWithImpl;
+abstract mixin class $FolderCopyWith<$Res>  {
+  factory $FolderCopyWith(Folder value, $Res Function(Folder) _then) = _$FolderCopyWithImpl;
 @useResult
 $Res call({
  String id, String ownerId, String name, String? shareId, DateTime createdAt
@@ -56,14 +56,14 @@ $Res call({
 
 }
 /// @nodoc
-class _$WorkspaceCopyWithImpl<$Res>
-    implements $WorkspaceCopyWith<$Res> {
-  _$WorkspaceCopyWithImpl(this._self, this._then);
+class _$FolderCopyWithImpl<$Res>
+    implements $FolderCopyWith<$Res> {
+  _$FolderCopyWithImpl(this._self, this._then);
 
-  final Workspace _self;
-  final $Res Function(Workspace) _then;
+  final Folder _self;
+  final $Res Function(Folder) _then;
 
-/// Create a copy of Workspace
+/// Create a copy of Folder
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? ownerId = null,Object? name = null,Object? shareId = freezed,Object? createdAt = null,}) {
   return _then(_self.copyWith(
@@ -79,8 +79,8 @@ as DateTime,
 }
 
 
-/// Adds pattern-matching-related methods to [Workspace].
-extension WorkspacePatterns on Workspace {
+/// Adds pattern-matching-related methods to [Folder].
+extension FolderPatterns on Folder {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -93,10 +93,10 @@ extension WorkspacePatterns on Workspace {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Workspace value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Folder value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _Workspace() when $default != null:
+case _Folder() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -115,10 +115,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Workspace value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Folder value)  $default,){
 final _that = this;
 switch (_that) {
-case _Workspace():
+case _Folder():
 return $default(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -136,10 +136,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Workspace value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Folder value)?  $default,){
 final _that = this;
 switch (_that) {
-case _Workspace() when $default != null:
+case _Folder() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -159,7 +159,7 @@ return $default(_that);case _:
 
 @optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String ownerId,  String name,  String? shareId,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _Workspace() when $default != null:
+case _Folder() when $default != null:
 return $default(_that.id,_that.ownerId,_that.name,_that.shareId,_that.createdAt);case _:
   return orElse();
 
@@ -180,7 +180,7 @@ return $default(_that.id,_that.ownerId,_that.name,_that.shareId,_that.createdAt)
 
 @optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String ownerId,  String name,  String? shareId,  DateTime createdAt)  $default,) {final _that = this;
 switch (_that) {
-case _Workspace():
+case _Folder():
 return $default(_that.id,_that.ownerId,_that.name,_that.shareId,_that.createdAt);case _:
   throw StateError('Unexpected subclass');
 
@@ -200,7 +200,7 @@ return $default(_that.id,_that.ownerId,_that.name,_that.shareId,_that.createdAt)
 
 @optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String ownerId,  String name,  String? shareId,  DateTime createdAt)?  $default,) {final _that = this;
 switch (_that) {
-case _Workspace() when $default != null:
+case _Folder() when $default != null:
 return $default(_that.id,_that.ownerId,_that.name,_that.shareId,_that.createdAt);case _:
   return null;
 
@@ -212,9 +212,9 @@ return $default(_that.id,_that.ownerId,_that.name,_that.shareId,_that.createdAt)
 /// @nodoc
 @JsonSerializable()
 
-class _Workspace implements Workspace {
-  const _Workspace({required this.id, required this.ownerId, required this.name, this.shareId, required this.createdAt});
-  factory _Workspace.fromJson(Map<String, dynamic> json) => _$WorkspaceFromJson(json);
+class _Folder implements Folder {
+  const _Folder({required this.id, required this.ownerId, required this.name, this.shareId, required this.createdAt});
+  factory _Folder.fromJson(Map<String, dynamic> json) => _$FolderFromJson(json);
 
 @override final  String id;
 @override final  String ownerId;
@@ -222,20 +222,20 @@ class _Workspace implements Workspace {
 @override final  String? shareId;
 @override final  DateTime createdAt;
 
-/// Create a copy of Workspace
+/// Create a copy of Folder
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$WorkspaceCopyWith<_Workspace> get copyWith => __$WorkspaceCopyWithImpl<_Workspace>(this, _$identity);
+_$FolderCopyWith<_Folder> get copyWith => __$FolderCopyWithImpl<_Folder>(this, _$identity);
 
 @override
 Map<String, dynamic> toJson() {
-  return _$WorkspaceToJson(this, );
+  return _$FolderToJson(this, );
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Workspace&&(identical(other.id, id) || other.id == id)&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId)&&(identical(other.name, name) || other.name == name)&&(identical(other.shareId, shareId) || other.shareId == shareId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Folder&&(identical(other.id, id) || other.id == id)&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId)&&(identical(other.name, name) || other.name == name)&&(identical(other.shareId, shareId) || other.shareId == shareId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -244,15 +244,15 @@ int get hashCode => Object.hash(runtimeType,id,ownerId,name,shareId,createdAt);
 
 @override
 String toString() {
-  return 'Workspace(id: $id, ownerId: $ownerId, name: $name, shareId: $shareId, createdAt: $createdAt)';
+  return 'Folder(id: $id, ownerId: $ownerId, name: $name, shareId: $shareId, createdAt: $createdAt)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$WorkspaceCopyWith<$Res> implements $WorkspaceCopyWith<$Res> {
-  factory _$WorkspaceCopyWith(_Workspace value, $Res Function(_Workspace) _then) = __$WorkspaceCopyWithImpl;
+abstract mixin class _$FolderCopyWith<$Res> implements $FolderCopyWith<$Res> {
+  factory _$FolderCopyWith(_Folder value, $Res Function(_Folder) _then) = __$FolderCopyWithImpl;
 @override @useResult
 $Res call({
  String id, String ownerId, String name, String? shareId, DateTime createdAt
@@ -263,17 +263,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$WorkspaceCopyWithImpl<$Res>
-    implements _$WorkspaceCopyWith<$Res> {
-  __$WorkspaceCopyWithImpl(this._self, this._then);
+class __$FolderCopyWithImpl<$Res>
+    implements _$FolderCopyWith<$Res> {
+  __$FolderCopyWithImpl(this._self, this._then);
 
-  final _Workspace _self;
-  final $Res Function(_Workspace) _then;
+  final _Folder _self;
+  final $Res Function(_Folder) _then;
 
-/// Create a copy of Workspace
+/// Create a copy of Folder
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? ownerId = null,Object? name = null,Object? shareId = freezed,Object? createdAt = null,}) {
-  return _then(_Workspace(
+  return _then(_Folder(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,ownerId: null == ownerId ? _self.ownerId : ownerId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable

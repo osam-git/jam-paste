@@ -5,21 +5,21 @@ class MockPageRepository implements PageRepository {
   final List<PageModel> _pages = [
     PageModel(
       id: 'page-1',
-      workspaceId: 'workspace-1',
+      folderId: 'folder-1',
       title: '実験',
       order: 0,
       createdAt: DateTime(2026, 1, 1),
     ),
     PageModel(
       id: 'page-2',
-      workspaceId: 'workspace-1',
+      folderId: 'folder-1',
       title: '研究',
       order: 1,
       createdAt: DateTime(2026, 1, 2),
     ),
     PageModel(
       id: 'page-3',
-      workspaceId: 'workspace-1',
+      folderId: 'folder-1',
       title: '開発',
       order: 2,
       createdAt: DateTime(2026, 1, 3),
@@ -27,8 +27,8 @@ class MockPageRepository implements PageRepository {
   ];
 
   @override
-  Future<List<PageModel>> fetchAllByWorkspace(String workspaceId) async {
-    return _pages.where((p) => p.workspaceId == workspaceId).toList();
+  Future<List<PageModel>> fetchAllByFolder(String folderId) async {
+    return _pages.where((p) => p.folderId == folderId).toList();
   }
 
   @override

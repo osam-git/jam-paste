@@ -40,8 +40,7 @@ class AppIconButton extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onPressed,
-        hoverColor: colorScheme.primary.withValues(alpha: 0.1),
-        splashColor: colorScheme.primary.withValues(alpha: 0.15),
+        // hoverColor/splashColorは指定せず、Theme（灰色に統一）に委ねる。
         customBorder: const CircleBorder(),
         child: SizedBox(
           width: diameter,

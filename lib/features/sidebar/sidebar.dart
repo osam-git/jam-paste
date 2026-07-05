@@ -11,11 +11,11 @@ import 'sidebar_providers.dart';
 /// アプリ左側に固定表示するSidebar全体のエントリーポイント。
 ///
 /// 上からロゴ＋アプリ名（[SidebarHeader]）、「フォルダ」見出し
-/// （[FolderSectionHeader]）、Workspace（フォルダ）の縦スクロール可能な
+/// （[FolderSectionHeader]）、Folderの縦スクロール可能な
 /// 一覧（[FolderTile]）で構成される。
 ///
 /// 幅は[sidebarWidthProvider]で管理し、右端のハンドルをドラッグすると
-/// ワークスペース名が省略されないよう横に広げられる。
+/// フォルダ名が省略されないよう横に広げられる。
 ///
 /// 使用例:
 /// ```dart
@@ -31,7 +31,7 @@ class Sidebar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final width = ref.watch(sidebarWidthProvider);
-    final workspacesAsync = ref.watch(workspacesProvider);
+    final foldersAsync = ref.watch(foldersProvider);
     final theme = Theme.of(context);
 
     return SizedBox(
@@ -52,15 +52,15 @@ class Sidebar extends ConsumerWidget {
                 const FolderSectionHeader(),
                 const SizedBox(height: AppSpacing.xs),
                 Expanded(
-                  child: workspacesAsync.when(
-                    data: (workspaces) {
-                      final sorted = [...workspaces]
+                  child: foldersAsync.when(
+                    data: (folders) {
+                      final sorted = [...folders]
                         ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
                       return ListView(
                         padding: const EdgeInsets.only(bottom: AppSpacing.md),
                         children: [
-                          for (final workspace in sorted)
-                            FolderTile(workspace: workspace),
+                          for (final folder in sorted)
+                            FolderTile(folder: folder),
                         ],
                       );
                     },

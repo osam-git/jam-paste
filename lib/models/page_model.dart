@@ -7,7 +7,7 @@ part 'page_model.g.dart';
 abstract class PageModel with _$PageModel {
   const factory PageModel({
     required String id,
-    required String workspaceId,
+    required String folderId,
     required String title,
     required int order,
     required DateTime createdAt,

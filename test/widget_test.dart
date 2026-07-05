@@ -18,6 +18,6 @@ void main() {
 
     expect(find.byType(Sidebar), findsOneWidget);
     expect(find.byType(AdPlaceholder), findsOneWidget);
-    expect(find.text('個人ワークスペース'), findsOneWidget);
+    expect(find.text('個人用'), findsOneWidget);
   });
 }

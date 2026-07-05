@@ -91,7 +91,8 @@ class AppTextButton extends StatelessWidget {
 
     final style = TextButton.styleFrom(
       foregroundColor: colorScheme.primary,
-      overlayColor: colorScheme.primary,
+      // overlayColor（ホバー・押下時の色）は指定せず、Theme側の
+      // hoverColor/splashColor（灰色に統一）に委ねる。
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.sm,
         vertical: AppSpacing.xs,

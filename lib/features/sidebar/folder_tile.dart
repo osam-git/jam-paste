@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/app_spacing.dart';
-import '../../models/workspace.dart';
+import '../../models/folder.dart';
 import '../../providers/ui_state_providers.dart';
 import '../../shared_widgets/app_button.dart';
 import '../../shared_widgets/app_card.dart';
@@ -11,7 +11,7 @@ import '../../shared_widgets/app_toast.dart';
 import 'page_tile.dart';
 import 'sidebar_providers.dart';
 
-/// 1フォルダ（Workspace）分のタイル。
+/// 1フォルダ分のタイル。
 ///
 /// ▼/▶の矢印で開閉でき、開閉状態は [folderExpansionProvider] に
 /// グローバルに保持されるため、画面遷移しても保持される。展開時は配下の
@@ -19,17 +19,17 @@ import 'sidebar_providers.dart';
 ///
 /// 使用例:
 /// ```dart
-/// FolderTile(workspace: workspace)
+/// FolderTile(folder: folder)
 /// ```
 class FolderTile extends ConsumerWidget {
-  const FolderTile({super.key, required this.workspace});
+  const FolderTile({super.key, required this.folder});
 
-  final Workspace workspace;
+  final Folder folder;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isExpanded = ref.watch(
-      folderExpansionProvider.select((m) => m[workspace.id] ?? true),
+      folderExpansionProvider.select((m) => m[folder.id] ?? true),
     );
     final theme = Theme.of(context);
 
@@ -60,7 +60,7 @@ class FolderTile extends ConsumerWidget {
                   ),
                   Expanded(
                     child: Text(
-                      workspace.name,
+                      folder.name,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w600,
@@ -87,7 +87,7 @@ class FolderTile extends ConsumerWidget {
               ),
             ),
             if (isExpanded) ...[
-              _FolderPageList(workspaceId: workspace.id),
+              _FolderPageList(folderId: folder.id),
               Padding(
                 padding: const EdgeInsets.only(
                   left: AppSpacing.lg,
@@ -111,10 +111,10 @@ class FolderTile extends ConsumerWidget {
 
   void _toggleExpanded(WidgetRef ref) {
     final current = ref.read(folderExpansionProvider);
-    final isExpanded = current[workspace.id] ?? true;
+    final isExpanded = current[folder.id] ?? true;
     ref.read(folderExpansionProvider.notifier).state = {
       ...current,
-      workspace.id: !isExpanded,
+      folder.id: !isExpanded,
     };
   }
 
@@ -151,13 +151,13 @@ class FolderTile extends ConsumerWidget {
 }
 
 class _FolderPageList extends ConsumerWidget {
-  const _FolderPageList({required this.workspaceId});
+  const _FolderPageList({required this.folderId});
 
-  final String workspaceId;
+  final String folderId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pagesAsync = ref.watch(pagesByWorkspaceProvider(workspaceId));
+    final pagesAsync = ref.watch(pagesByFolderProvider(folderId));
 
     return pagesAsync.when(
       data: (pages) {

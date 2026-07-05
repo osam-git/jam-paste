@@ -6,7 +6,7 @@ import 'header_providers.dart';
 
 /// メインコンテンツ最上部に表示する、パンくずのみのシンプルなHeader。
 ///
-/// 「ワークスペース名 > ページ名」の形式で選択中Pageの位置を表示する。
+/// 「フォルダ名 > ページ名」の形式で選択中Pageの位置を表示する。
 /// 未選択時は「ページを選択してください」のプレースホルダーを表示する。
 ///
 /// 要件定義により、新規ページ作成ボタン等は本Widgetには一切設置しない。
@@ -24,7 +24,7 @@ class Header extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final breadcrumbAsync = ref.watch(selectedWorkspacePageProvider);
+    final breadcrumbAsync = ref.watch(selectedFolderPageProvider);
 
     return Container(
       height: height,
@@ -37,15 +37,15 @@ class Header extends ConsumerWidget {
         ),
       ),
       child: breadcrumbAsync.when(
-        data: (workspacePage) {
-          if (workspacePage == null) {
+        data: (folderPage) {
+          if (folderPage == null) {
             return _PlaceholderText(theme: theme);
           }
           return Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                workspacePage.workspace.name,
+                folderPage.folder.name,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -61,7 +61,7 @@ class Header extends ConsumerWidget {
                 ),
               ),
               Text(
-                workspacePage.page.title,
+                folderPage.page.title,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),

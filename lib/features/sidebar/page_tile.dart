@@ -42,15 +42,10 @@ class PageTile extends ConsumerWidget {
               vertical: AppSpacing.xs,
             ),
             decoration: BoxDecoration(
-              // 選択中でも薄い色の塗りつぶしにはせず純白のままにし、
-              // 左側の黒い細線のみで選択状態を示す。
-              color: Colors.white,
+              // 枠線ではなく、背景をわずかに濃いグレーにするだけの
+              // 自然な表現で選択状態を示す。
+              color: isSelected ? const Color(0xFFF0F0F0) : Colors.white,
               borderRadius: BorderRadius.circular(AppRadius.sm),
-              border: isSelected
-                  ? const Border(
-                      left: BorderSide(color: Colors.black, width: 2),
-                    )
-                  : null,
             ),
             child: Row(
               children: [

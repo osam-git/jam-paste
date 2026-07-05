@@ -1,7 +1,7 @@
 import '../../models/page_model.dart';
 
 abstract class PageRepository {
-  Future<List<PageModel>> fetchAllByWorkspace(String workspaceId);
+  Future<List<PageModel>> fetchAllByFolder(String folderId);
 
   Future<PageModel> create(PageModel page);
 

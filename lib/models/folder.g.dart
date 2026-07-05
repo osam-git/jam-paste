@@ -1,12 +1,12 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'workspace.dart';
+part of 'folder.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-_Workspace _$WorkspaceFromJson(Map<String, dynamic> json) => _Workspace(
+_Folder _$FolderFromJson(Map<String, dynamic> json) => _Folder(
   id: json['id'] as String,
   ownerId: json['ownerId'] as String,
   name: json['name'] as String,
@@ -14,11 +14,10 @@ _Workspace _$WorkspaceFromJson(Map<String, dynamic> json) => _Workspace(
   createdAt: DateTime.parse(json['createdAt'] as String),
 );
 
-Map<String, dynamic> _$WorkspaceToJson(_Workspace instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'ownerId': instance.ownerId,
-      'name': instance.name,
-      'shareId': instance.shareId,
-      'createdAt': instance.createdAt.toIso8601String(),
-    };
+Map<String, dynamic> _$FolderToJson(_Folder instance) => <String, dynamic>{
+  'id': instance.id,
+  'ownerId': instance.ownerId,
+  'name': instance.name,
+  'shareId': instance.shareId,
+  'createdAt': instance.createdAt.toIso8601String(),
+};
