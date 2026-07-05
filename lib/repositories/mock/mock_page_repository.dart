@@ -6,23 +6,30 @@ class MockPageRepository implements PageRepository {
     PageModel(
       id: 'page-1',
       folderId: 'folder-1',
-      title: '実験',
+      title: 'プロンプト',
       order: 0,
       createdAt: DateTime(2026, 1, 1),
     ),
     PageModel(
       id: 'page-2',
       folderId: 'folder-1',
-      title: '研究',
+      title: 'クイックメモ',
       order: 1,
       createdAt: DateTime(2026, 1, 2),
     ),
     PageModel(
       id: 'page-3',
-      folderId: 'folder-1',
-      title: '開発',
-      order: 2,
+      folderId: 'folder-2',
+      title: '文献ノート',
+      order: 0,
       createdAt: DateTime(2026, 1, 3),
+    ),
+    PageModel(
+      id: 'page-4',
+      folderId: 'folder-3',
+      title: 'スニペット集',
+      order: 0,
+      createdAt: DateTime(2026, 1, 4),
     ),
   ];
 

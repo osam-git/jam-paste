@@ -1,36 +1,38 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../models/clip_model.dart';
 import '../../shared_widgets/app_icon_button.dart';
+import 'clip_actions.dart';
 
 /// ClipCardの「・・・」メニューボタン。
 ///
-/// 押すと「編集」「削除」のメニューを表示する。実際の反映処理
-/// （編集画面を開く・削除する）は次フェーズで実装するため、
-/// 現時点では選択結果を[debugPrint]で確認できるようにしている。
+/// 押すと「編集」「削除」のメニューを表示する。「編集」はタイトル・
+/// コメント・本文を編集するダイアログを開き[updateClip]を、「削除」は
+/// 確認ダイアログを挟んだうえで[deleteClip]を呼び出す。
 ///
 /// 使用例:
 /// ```dart
 /// ClipCardMenu(clip: clip)
 /// ```
-class ClipCardMenu extends StatelessWidget {
+class ClipCardMenu extends ConsumerWidget {
   const ClipCardMenu({super.key, required this.clip});
 
   final ClipModel clip;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Builder(
       builder: (menuContext) => AppIconButton(
         icon: Icons.more_horiz,
         size: 16,
         tooltip: 'メニュー',
-        onPressed: () => _showMenu(menuContext),
+        onPressed: () => _showMenu(menuContext, ref),
       ),
     );
   }
 
-  Future<void> _showMenu(BuildContext context) async {
+  Future<void> _showMenu(BuildContext context, WidgetRef ref) async {
     final renderBox = context.findRenderObject() as RenderBox;
     final overlay =
         Overlay.of(context).context.findRenderObject() as RenderBox;
@@ -54,7 +56,11 @@ class ClipCardMenu extends StatelessWidget {
       ],
     );
 
-    if (selected == null) return;
-    debugPrint('ClipCardMenu: "$selected" が選択されました (clipId: ${clip.id})');
+    if (selected == null || !context.mounted) return;
+    if (selected == 'edit') {
+      await showEditClipDialog(context, ref, clip);
+    } else {
+      await showDeleteClipDialog(context, ref, clip);
+    }
   }
 }

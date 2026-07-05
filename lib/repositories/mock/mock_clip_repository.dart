@@ -24,7 +24,7 @@ class MockClipRepository implements ClipRepository {
       id: 'clip-3',
       pageId: 'page-2',
       title: 'サンプルクリップ3',
-      comment: '研究用データの前処理コード',
+      comment: 'クイックメモ用のスニペット',
       content: 'import numpy as np',
       createdAt: DateTime(2026, 1, 2, 9),
       updatedAt: DateTime(2026, 1, 2, 9),

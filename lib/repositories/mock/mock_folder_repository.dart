@@ -6,20 +6,20 @@ class MockFolderRepository implements FolderRepository {
     Folder(
       id: 'folder-1',
       ownerId: 'mock-user-1',
-      name: '個人用',
+      name: '実験',
       createdAt: DateTime(2026, 1, 1),
     ),
     Folder(
       id: 'folder-2',
       ownerId: 'mock-user-1',
-      name: 'チーム共有',
-      shareId: 'share-abc123',
+      name: '研究',
       createdAt: DateTime(2026, 1, 2),
     ),
     Folder(
       id: 'folder-3',
-      ownerId: 'mock-user-2',
-      name: 'ゲスト用',
+      ownerId: 'mock-user-1',
+      name: '開発',
+      shareId: 'share-abc123',
       createdAt: DateTime(2026, 1, 3),
     ),
   ];
@@ -27,6 +27,14 @@ class MockFolderRepository implements FolderRepository {
   @override
   Future<List<Folder>> fetchAll(String ownerId) async {
     return _folders.where((f) => f.ownerId == ownerId).toList();
+  }
+
+  @override
+  Future<Folder?> fetchByShareId(String shareId) async {
+    for (final folder in _folders) {
+      if (folder.shareId == shareId) return folder;
+    }
+    return null;
   }
 
   @override

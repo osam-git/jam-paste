@@ -8,6 +8,8 @@ import '../../shared_widgets/app_button.dart';
 import '../../shared_widgets/app_card.dart';
 import '../../shared_widgets/app_icon_button.dart';
 import '../../shared_widgets/app_toast.dart';
+import 'folder_actions.dart';
+import 'page_actions.dart';
 import 'page_tile.dart';
 import 'sidebar_providers.dart';
 
@@ -80,7 +82,7 @@ class FolderTile extends ConsumerWidget {
                       icon: Icons.more_horiz,
                       size: 16,
                       tooltip: 'メニュー',
-                      onPressed: () => _showFolderMenu(menuContext),
+                      onPressed: () => _showFolderMenu(menuContext, ref),
                     ),
                   ),
                 ],
@@ -96,10 +98,7 @@ class FolderTile extends ConsumerWidget {
                 child: AppTextButton(
                   label: '新規ページ',
                   icon: Icons.add,
-                  onPressed: () => showAppToast(
-                    context,
-                    'ページ作成は次フェーズで実装予定です',
-                  ),
+                  onPressed: () => showCreatePageDialog(context, ref, folder.id),
                 ),
               ),
             ],
@@ -118,7 +117,7 @@ class FolderTile extends ConsumerWidget {
     };
   }
 
-  Future<void> _showFolderMenu(BuildContext context) async {
+  Future<void> _showFolderMenu(BuildContext context, WidgetRef ref) async {
     final renderBox = context.findRenderObject() as RenderBox;
     final overlay =
         Overlay.of(context).context.findRenderObject() as RenderBox;
@@ -143,10 +142,11 @@ class FolderTile extends ConsumerWidget {
     );
 
     if (selected == null || !context.mounted) return;
-    showAppToast(
-      context,
-      selected == 'edit' ? '編集は次フェーズで実装予定です' : '削除は次フェーズで実装予定です',
-    );
+    if (selected == 'edit') {
+      await showEditFolderDialog(context, ref, folder);
+    } else {
+      await showDeleteFolderDialog(context, ref, folder);
+    }
   }
 }
 

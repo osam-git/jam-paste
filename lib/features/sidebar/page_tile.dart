@@ -4,12 +4,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../models/page_model.dart';
 import '../../providers/ui_state_providers.dart';
+import '../../shared_widgets/app_icon_button.dart';
+import 'page_actions.dart';
 
 /// フォルダ配下に表示する1ページ分のタイル。
 ///
 /// クリックすると [selectedPageIdProvider] が更新され、選択中のページは
 /// 背景色を変えて強調表示される。選択状態はHeaderやClipCard一覧など、
 /// 他のfeatureからも同じProviderを参照することで共有される。
+///
+/// 右端の「・・・」メニューから、ページ名の編集・削除（配下Clipのカスケード
+/// 削除を含む）ができる。
 ///
 /// 使用例:
 /// ```dart
@@ -69,11 +74,51 @@ class PageTile extends ConsumerWidget {
                     ),
                   ),
                 ),
+                Builder(
+                  builder: (menuContext) => AppIconButton(
+                    icon: Icons.more_horiz,
+                    size: 14,
+                    tooltip: 'メニュー',
+                    onPressed: () => _showPageMenu(menuContext, ref),
+                  ),
+                ),
               ],
             ),
           ),
         ),
       ),
     );
+  }
+
+  Future<void> _showPageMenu(BuildContext context, WidgetRef ref) async {
+    final renderBox = context.findRenderObject() as RenderBox;
+    final overlay =
+        Overlay.of(context).context.findRenderObject() as RenderBox;
+    final position = RelativeRect.fromRect(
+      Rect.fromPoints(
+        renderBox.localToGlobal(Offset.zero, ancestor: overlay),
+        renderBox.localToGlobal(
+          renderBox.size.bottomRight(Offset.zero),
+          ancestor: overlay,
+        ),
+      ),
+      Offset.zero & overlay.size,
+    );
+
+    final selected = await showMenu<String>(
+      context: context,
+      position: position,
+      items: const [
+        PopupMenuItem(value: 'edit', child: Text('編集')),
+        PopupMenuItem(value: 'delete', child: Text('削除')),
+      ],
+    );
+
+    if (selected == null || !context.mounted) return;
+    if (selected == 'edit') {
+      await showEditPageDialog(context, ref, page);
+    } else {
+      await showDeletePageDialog(context, ref, page);
+    }
   }
 }

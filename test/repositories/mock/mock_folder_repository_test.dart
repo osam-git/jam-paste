@@ -24,4 +24,15 @@ void main() {
     folders = await repository.fetchAll(ownerId);
     expect(folders, isNot(contains(created)));
   });
+
+  test('fetchByShareIdでshareIdに一致するFolderを取得できる', () async {
+    final repository = MockFolderRepository();
+
+    final found = await repository.fetchByShareId('share-abc123');
+    expect(found, isNotNull);
+    expect(found!.name, '開発');
+
+    final notFound = await repository.fetchByShareId('no-such-share-id');
+    expect(notFound, isNull);
+  });
 }
