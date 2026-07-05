@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/home/home_page.dart';
 import '../dev_preview/clip_card_preview_page.dart';
 import '../dev_preview/component_preview_page.dart';
 import '../dev_preview/main_content_preview_page.dart';
@@ -11,8 +12,7 @@ final GoRouter appRouter = GoRouter(
   routes: [
     GoRoute(
       path: '/',
-      builder: (context, state) =>
-          const _PlaceholderScreen(label: 'ホーム画面（仮）'),
+      builder: (context, state) => const HomePage(),
     ),
     GoRoute(
       path: '/login',
