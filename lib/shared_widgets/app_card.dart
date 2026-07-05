@@ -23,6 +23,7 @@ class AppCard extends StatelessWidget {
     this.height,
     this.padding = const EdgeInsets.all(AppSpacing.md),
     this.onTap,
+    this.borderRadius = const BorderRadius.all(Radius.circular(AppRadius.md)),
   });
 
   final Widget child;
@@ -35,6 +36,10 @@ class AppCard extends StatelessWidget {
   /// カード全体をタップ可能にする場合に指定する。
   final VoidCallback? onTap;
 
+  /// カードの角丸。角丸なしにしたい場合は[BorderRadius.zero]を指定する
+  /// （例: ClipCardは角丸なしの直角カードにする）。
+  final BorderRadius borderRadius;
+
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -44,7 +49,7 @@ class AppCard extends StatelessWidget {
       padding: onTap == null ? padding : null,
       decoration: BoxDecoration(
         color: colorScheme.surface,
-        borderRadius: BorderRadius.circular(AppRadius.md),
+        borderRadius: borderRadius,
         border: Border.all(color: colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
@@ -65,7 +70,7 @@ class AppCard extends StatelessWidget {
 
     return Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderRadius: borderRadius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,

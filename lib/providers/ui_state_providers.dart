@@ -25,3 +25,9 @@ final folderExpansionProvider = StateProvider<Map<String, bool>>((ref) => {});
 /// が変わったタイミングで空文字にクリアする（SearchBar側でref.listenして実施）。
 /// 絞り込みロジック自体は次フェーズでClipCard一覧側に実装する。
 final searchQueryProvider = StateProvider<String>((ref) => '');
+
+/// Sidebarの幅（px）。
+///
+/// ワークスペース名が省略されて読めない場合に、ユーザーがSidebar右端の
+/// ハンドルをドラッグして広げられるようにするためのUI状態。
+final sidebarWidthProvider = StateProvider<double>((ref) => 260);

@@ -109,6 +109,8 @@ class _ClipCardState extends State<ClipCard> {
                 ? _collapsedWithCommentHeight
                 : _collapsedHeight),
       onTap: _handleCopy,
+      // ClipCardのみ角丸なしの直角カードにする。
+      borderRadius: BorderRadius.zero,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
