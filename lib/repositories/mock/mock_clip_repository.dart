@@ -29,6 +29,21 @@ class MockClipRepository implements ClipRepository {
       createdAt: DateTime(2026, 1, 2, 9),
       updatedAt: DateTime(2026, 1, 2, 9),
     ),
+    ClipModel(
+      id: 'clip-4',
+      pageId: 'page-1',
+      title: '長文サンプルクリップ',
+      content: List.filled(
+        5,
+        'これはカードの高さ統一を確認するための長文サンプルです。\n'
+            'ClipCardは本文の先頭数行のみをプレビュー表示し、それ以降は省略されます。\n'
+            '何行にもわたる長いテキストであっても、カード自体の高さは短文クリップと\n'
+            '完全に同じになる必要があります。\n'
+            '以下はダミーの本文です。',
+      ).join('\n'),
+      createdAt: DateTime(2026, 1, 1, 11),
+      updatedAt: DateTime(2026, 1, 1, 11),
+    ),
   ];
 
   @override

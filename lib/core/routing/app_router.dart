@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../dev_preview/clip_card_preview_page.dart';
 import '../dev_preview/component_preview_page.dart';
 import '../dev_preview/main_content_preview_page.dart';
 import '../dev_preview/sidebar_preview_page.dart';
@@ -42,6 +43,12 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/dev/main-content',
       builder: (context, state) => const MainContentPreviewPage(),
+    ),
+    // 開発用: ClipCard・ClipCardListの見た目・動作を確認するためのルート。
+    // 本番リリース前にこのルートと clip_card_preview_page.dart を削除すること。
+    GoRoute(
+      path: '/dev/clip-cards',
+      builder: (context, state) => const ClipCardPreviewPage(),
     ),
   ],
 );
