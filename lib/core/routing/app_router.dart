@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../dev_preview/component_preview_page.dart';
+
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',
   routes: [
@@ -20,6 +22,12 @@ final GoRouter appRouter = GoRouter(
         final shareId = state.pathParameters['shareId'];
         return _PlaceholderScreen(label: '共有ページ（仮）\nshareId: $shareId');
       },
+    ),
+    // 開発用: 共通部品の見た目を確認するためのルート。
+    // 本番リリース前にこのルートと component_preview_page.dart を削除すること。
+    GoRoute(
+      path: '/dev/components',
+      builder: (context, state) => const ComponentPreviewPage(),
     ),
   ],
 );
