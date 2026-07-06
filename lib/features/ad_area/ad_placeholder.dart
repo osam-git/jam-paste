@@ -1,43 +1,17 @@
-import 'package:flutter/material.dart';
-
-import '../../core/constants/app_spacing.dart';
-
-/// 画面右側に表示する広告エリアのプレースホルダー。
+/// 画面右側に表示する広告エリア（Google AdSense）。
 ///
-/// 現時点では中央にラベルを表示するだけの簡易実装。将来的にはこの内容を
-/// Google AdSense（もしくは他の広告SDK）の埋め込みに差し替える想定。
+/// 実体は`dart.library.html`（≒Web向けコンパイルかどうか）で切り替える：
+/// - Web向けビルド: [ad_placeholder_web.dart]（HtmlElementViewでAdSenseの
+///   insタグを直接埋め込み、実際に広告を表示する）
+/// - それ以外（`flutter test`のVMターゲット等）: [ad_placeholder_stub.dart]
+///   （`package:web`がdart:js_interopに依存しておりVM上ではコンパイル
+///   できないため、簡易プレースホルダーにフォールバックする）
 ///
 /// 使用例:
 /// ```dart
 /// const AdPlaceholder()
 /// ```
-class AdPlaceholder extends StatelessWidget {
-  const AdPlaceholder({super.key});
+library;
 
-  /// 広告エリアの固定幅。
-  static const double width = 240;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Container(
-      width: width,
-      alignment: Alignment.center,
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        border: Border(
-          left: BorderSide(color: theme.colorScheme.outlineVariant),
-        ),
-      ),
-      child: Text(
-        '広告エリア（準備中）',
-        textAlign: TextAlign.center,
-        style: theme.textTheme.bodySmall?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
-        ),
-      ),
-    );
-  }
-}
+export 'ad_placeholder_stub.dart'
+    if (dart.library.html) 'ad_placeholder_web.dart';
